@@ -242,10 +242,7 @@ form .go[disabled]{opacity:.5;cursor:progress}
 .pre .logo{padding:0}
 @keyframes rise{from{transform:translateY(110%)}}
 @keyframes gone{to{opacity:0;visibility:hidden}}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0;margin:-.08em 0}
-.w>span{display:inline-block;transform:translateY(112%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*45ms)}
-.in-view .w>span{transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pre{display:none}.w>span{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pre{display:none}}
 
 @media(max-width:1180px){
   .intro{grid-template-columns:minmax(8rem,1fr) 2.6fr}
@@ -302,3 +299,15 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 .box .label div p{margin-top:1rem}
 .full>picture{position:absolute;inset:0;z-index:-2}
 .full>picture img{width:100%;height:100%;object-fit:cover}
+
+/* Animasi GSAP + Lenis (assets/js/motion.js) */
+html.motion{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.motion .hero picture,.motion .drift{animation:none}
+.motion .full>picture,.motion .full>.media,.motion .pic img{will-change:transform}
+.motion .shop{background:var(--bg)}
+.motion .track{overflow-y:hidden}
+.line-mask{padding:.09em 0;margin:-.09em 0}
+.mark{aspect-ratio:1392/295}
+[tabindex="-1"]:focus{outline:none}

@@ -51,16 +51,6 @@
     setTimeout(() => $(".pre").remove(), 2500);
   }
 
-  /* Judul muncul per kata */
-  if (!calm && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), { threshold: .2, rootMargin: "9999px 0px 0px 0px" });
-    $$("main .t-xl, main .t-m, main .t-md, main .t-sm").forEach(h => {
-      const text = h.textContent.trim().split(/\s+/);
-      h.innerHTML = text.map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
-      io.observe(h);
-    });
-  }
-
   /* Video latar: <img class="media" data-video="assets/video/hero.mp4"> */
   if (!calm) $$("img[data-video]").forEach(i => {
     if (!i.dataset.video) return;
