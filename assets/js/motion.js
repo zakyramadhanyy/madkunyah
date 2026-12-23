@@ -68,14 +68,14 @@
       onSplit(self) { lines = self.lines; gsap.set(lines, { yPercent: pos }); }
     });
     ScrollTrigger.create({
-      trigger: h, start: START, end: END,
+      trigger: h.closest(".box") || h, start: START, end: END, /* di dalam kotak: ikut kotaknya */
       onEnter: () => go(0), onEnterBack: () => go(0),
       onLeave: () => go(-110, true), onLeaveBack: () => go(110, true)
     });
   });
 
   /* Teks, tombol, dan daftar: muncul berurutan */
-  const soft = $$("main .label:not(.pill):not(.label .label), main .foot > *, .sauces > div, .pane .go, .intro .copy, .intro .go, .aboutus .copy, .aboutus .go, .orders li, .slider .nav, .ft .us .copy, .ft .in li, .ft .in h2")
+  const soft = $$("main .label:not(.pill):not(.label .label):not(.orders .label), .sauces > div, .pane .go, .intro .copy, .intro .go, .aboutus .copy, .aboutus .go, .orders li, .slider .nav, .ft .us .copy, .ft .in li, .ft .in h2")
     .filter(e => !e.closest(".box") && !e.closest(".hero"));
   gsap.set(soft, { opacity: 0, y: 36 });
   ScrollTrigger.batch(soft, {
@@ -97,6 +97,7 @@
     });
   }
   group($(".track"), $$(".card"), { yPercent: 45, opacity: 0 }, { yPercent: -20, opacity: 0 }, { yPercent: 0, opacity: 1 });
+  $$("main .foot").forEach(f => group(f, [...f.children], { opacity: 0, y: 36 }, { opacity: 0, y: -36 }, { opacity: 1, y: 0 }));
   group($(".meet"), $$(".box"), { y: 120, opacity: 0 }, { y: -60, opacity: 0 }, { y: 0, opacity: 1 });
 
   /* Foto berbingkai: terbuka dari bawah, tertutup ke atas */

@@ -14,13 +14,13 @@
   const urls = { menu: S.menuUrl, event: S.eventUrl, wa };
   $$("a[data-link]").forEach(e => { e.href = urls[e.dataset.link]; e.target = "_blank"; e.rel = "noopener noreferrer"; });
   $$("[data-hours]").forEach(e => { e.textContent = S.hours; });
-  $$("[data-phone]").forEach(e => { e.innerHTML = `<a href="${esc(wa)}" ${ext}>WhatsApp ${esc(S.whatsappLabel)}</a>`; });
-  $$("[data-branches]").forEach(e => { e.innerHTML = S.branches.map(b => `<p><a href="${esc(b.maps)}" ${ext}>${esc(b.address)}</a></p>`).join(""); });
-  $$("[data-orders]").forEach(e => { e.innerHTML = S.order.map(([t, u]) => `<li><a class="pill label" href="${esc(u)}" ${ext}>${esc(t)}</a></li>`).join(""); });
+  $$("[data-phone]").forEach(e => { e.innerHTML = `<a href="${esc(wa)}" ${ext}>${esc(S.whatsappLabel)}</a>`; });
+  $$("[data-branches]").forEach(e => { e.innerHTML = S.branches.map(b => `<div><dt class="label">${esc(b.name)}</dt><dd><a href="${esc(b.maps)}" ${ext}>${esc(b.address).replace(/(II )?No\. /g, m => m.replace(/ /g, "\u00a0"))}</a></dd></div>`).join(""); });
+  $$("[data-orders]").forEach(e => { e.innerHTML = S.order.map(([t, logo, to]) => `<li><img src="${esc(logo)}" alt="${esc(t)}"><div>${to.map(([b, u]) => `<a class="pill label" href="${esc(u)}" ${ext} aria-label="${esc(t)} ${esc(b)}">${esc(b)}</a>`).join("")}</div></li>`).join(""); });
   $$(".go").forEach(e => e.insertAdjacentHTML("beforeend", `<i>${RIGHT}</i>`));
 
   /* Header dan footer */
-  const links = [["#menu", "Menu"], ["#ayam", "Pilihan ayam"], ["#pesan", "Pesan"], ["#acara", "Acara"], ["#lokasi", "Lokasi"]];
+  const links = [["#menu", "Menu"], ["#ayam", "Pilihan ayam"], ["#pesan", "Pesan"], ["#lokasi", "Lokasi"]];
   const nav = links.map(([h, t]) => `<li><a class="label" href="${h}">${t}</a></li>`).join("");
   const out = l => l.map(([t, u]) => `<li><a class="label" href="${esc(u)}" ${ext}>${esc(t)}${OUT}</a></li>`).join("");
   $("#header").innerHTML = `<div class="bar"><a class="book label" href="#pesan">Pesan</a>
@@ -30,7 +30,7 @@
     <figure><img src="assets/img/fries-with-chicken.jpg" alt=""><figcaption class="label"><span>${esc(S.tagline[0])}</span><span>${esc(S.tagline[1])}</span></figcaption></figure></nav>`;
   $("#footer").innerHTML = `<div class="up"><div class="us"><img src="assets/img/ayam-nashville.jpg" alt="" loading="lazy"><p class="copy">${esc(S.footerText)}</p></div>
     <div class="in"><nav aria-label="Footer"><h2 class="label">Navigasi</h2><ul>${nav}</ul><ul>${out(S.social)}</ul></nav>
-    <div><h2 class="label">Pesan online</h2><ul>${out([["WhatsApp", wa], ...S.order])}</ul></div></div></div>
+    <div><h2 class="label">Pesan online</h2><ul>${out([["WhatsApp", wa], ...S.order.flatMap(([t, , to]) => to.map(([b, u]) => [`${t} ${b}`, u]))])}</ul></div></div></div>
     <img class="mark" src="${esc(S.logoDark)}" alt="${esc(S.name)}" loading="lazy">
     <div class="legal label"><span>© ${new Date().getFullYear()} ${esc(S.name)}</span><span>${esc(S.hours)}</span></div>`;
   $("#footer").classList.add("on-light");
@@ -64,7 +64,7 @@
     if (!$("a", t)) { t.tabIndex = 0; t.setAttribute("role", "region"); t.setAttribute("aria-label", "Foto"); }
     s.insertAdjacentHTML("beforeend", `<div class="nav"><button type="button" aria-label="Sebelumnya">${LEFT}</button><b></b><button type="button" aria-label="Berikutnya">${RIGHT}</button></div>`);
     const n = $(".nav", s), [p, q] = $$("button", n);
-    const up = () => { const m = t.scrollWidth - t.clientWidth; n.style.setProperty("--p", m > 1 ? t.scrollLeft / m : 1); p.disabled = t.scrollLeft < 2; q.disabled = t.scrollLeft > m - 2; };
+    const up = () => { const m = t.scrollWidth - t.clientWidth; n.hidden = m < 2; n.style.setProperty("--p", m > 1 ? t.scrollLeft / m : 1); p.disabled = t.scrollLeft < 2; q.disabled = t.scrollLeft > m - 2; };
     const go = k => t.scrollBy({ left: k * (t.children[1].offsetLeft - t.children[0].offsetLeft), behavior: calm ? "auto" : "smooth" });
     p.onclick = () => go(-1); q.onclick = () => go(1);
     t.addEventListener("scroll", up, { passive: true }); addEventListener("resize", up); up();
